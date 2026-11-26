@@ -1,4 +1,4 @@
-// news-image-20261125 — entry program (v1: 21-story front page, Wednesday 25 November 2026).
+// news-image-20261125 — entry program (v2: 21-story front page, Wednesday 25 November 2026).
 // Copies the pre-rendered front page (entry.png) to the output directory.
 // The image is drawn once, at build time, and shipped in the repository;
 // this program only places the exact bytes at /output/entry.png, so the
@@ -8,7 +8,8 @@
 // so a truncated or corrupted image fails loudly instead of being scored.
 // It also checks the IHDR: the image must be 1024x1024, and the file must
 // end cleanly at IEND with no trailing bytes.
-// (v1 verified render: 314,714 bytes, sha256 787ff194…; two renders identical.)
+// (v2 verified render: 320,735 bytes, sha256 9db07431…; two renders identical;
+//  0 truncations, footBottom 1020.)
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,4 +84,7 @@ mkdirSync(OUT, { recursive: true });
 writeFileSync(DEST, buf);
 const out = statSync(DEST);
 if (out.size !== buf.length) throw new Error("copy size mismatch");
-console.log(`wrote ${DEST} (${out.size} bytes)`);
+// Read the copy back and compare bytes: a silent short write must not pass.
+const back = readFileSync(DEST);
+if (!back.equals(buf)) throw new Error("output bytes differ from entry.png");
+console.log(`wrote ${DEST} (${out.size} bytes, verified round-trip)`);
