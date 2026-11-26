@@ -1,4 +1,4 @@
-// news-image-20261125 — entry program (v2: 21-story front page, Wednesday 25 November 2026).
+// news-image-20261125 — entry program (v3: 21-story front page, Wednesday 25 November 2026).
 // Copies the pre-rendered front page (entry.png) to the output directory.
 // The image is drawn once, at build time, and shipped in the repository;
 // this program only places the exact bytes at /output/entry.png, so the
@@ -8,7 +8,7 @@
 // so a truncated or corrupted image fails loudly instead of being scored.
 // It also checks the IHDR: the image must be 1024x1024, and the file must
 // end cleanly at IEND with no trailing bytes.
-// (v2 verified render: 320,735 bytes, sha256 9db07431…; two renders identical;
+// (v3 verified render: 322,789 bytes, sha256 02b85631…; two renders identical;
 //  0 truncations, footBottom 1020.)
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -47,6 +47,7 @@ function validatePng(buf: Buffer): void {
   let off = 8;
   let first = true;
   let sawIend = false;
+  let sawIdat = false;
   while (off + 8 <= buf.length) {
     const len = buf.readUInt32BE(off);
     const type = buf.subarray(off + 4, off + 8).toString("ascii");
@@ -55,6 +56,7 @@ function validatePng(buf: Buffer): void {
     const stored = buf.readUInt32BE(off + 8 + len);
     const actual = crc32(Buffer.concat([buf.subarray(off + 4, off + 8), data]));
     if (stored !== actual) throw new Error(`chunk ${type} CRC mismatch`);
+    if (type === "IDAT") sawIdat = true;
     if (first) {
       if (type !== "IHDR") throw new Error("first chunk is not IHDR");
       const w = data.readUInt32BE(0);
@@ -76,6 +78,7 @@ function validatePng(buf: Buffer): void {
     off += 12 + len;
   }
   if (!sawIend) throw new Error("no IEND chunk");
+  if (!sawIdat) throw new Error("no IDAT chunk: image has no pixel data");
 }
 
 const buf = readFileSync(SRC);

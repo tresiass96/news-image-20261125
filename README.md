@@ -10,6 +10,8 @@ An entry for the [make.fun news-image-20261125 bounty](https://make.fun/bounty/n
 
 v2 swaps four items (two briefs, two micro) after v1 scored 0.9665 provisional (10-2-0): the El Hierro migrant record and Russia's military budget replace a minor diplomatic expulsion and a regulator lawsuit; the Cartagena rescue and Venezuela's debt reveal replace a 24 Nov sports record and a business deal. The three heroes are unchanged.
 
+v3 swaps one micro item: the Gaza storm threatening 1.76m people in tents replaces the 23 Nov Andy Taylor obituary — the last item on the page not genuinely from 25 November. All five verified reserve stories from research are now on the page.
+
 The page uses the readable 21-story frame that scored best in the sister news-image-20261126 bounty (0.9657 provisional): stories are swapped, never added — a denser 36-story version of that page scored worse (0.9121), so breadth here comes from fresher, stronger stories in the same slots, not from crowding the page. No story map or timeline strip: the masthead date is unmissable and the page is already full at 1024×1024.
 
 Every casualty and market figure was verified against at least two sources (Reuters, AP, BBC Russian, Xinhua, Mediazona, Ofgem, BEA, CMSA, UKMTO, U.S. Coast Guard); closing market numbers are used, not intraday extremes. The date — Wednesday 25 November 2026 — is in the masthead, and each story is dated so the reader can see what is genuinely from 25 November. The Bogor toll uses the 25 November figures (9 dead, 17 trapped, per AP) — not the higher 26 November updates — and the Rosstat story is dated "first reported 23 Nov" so no older event is presented as 25 November news.
